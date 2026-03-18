@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partial Differential Equations — Interactive</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <button id="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+        <aside id="sidebar">
+            <div id="sidebar-header">
+                <h1>Partial Differential Equations</h1>
+                <p class="author">Evans / Strauss / Fritz John</p>
+                <div id="progress-container">
+                    <div id="progress-bar"><div id="progress-fill"></div></div>
+                    <span id="progress-text">0%</span>
+                </div>
+            </div>
+            <div id="search-container">
+                <input type="text" id="search-input" placeholder="Search topics...">
+            </div>
+            <nav id="chapter-nav"></nav>
+            <div id="sidebar-footer"><p class="copyright-notice" style="font-size:0.7rem;color:#888;margin-top:12px;text-align:center;">&copy; 2026 Hengzhe Zhao &middot; AGPL-3.0 &amp; Commercial</p>
+                <button id="reset-progress">Reset Progress</button>
+            </div>
+        </aside>
+        <main id="main-content">
+            <div id="welcome-screen">
+                <div class="welcome-hero">
+                    <h1>Partial Differential Equations</h1>
+                    <h2>偏微分方程 · Interactive</h2>
+                    <p class="welcome-description">
+                        From heat diffusion to wave propagation, from Fourier series to Green's functions.
+                        Watch PDEs come alive through animated solutions, vibrating strings,
+                        and diffusion simulations.
+                    </p>
+                </div>
+                <div class="roadmap">
+                    <h3>What You'll Explore</h3>
+                    <div class="roadmap-parts">
+                        <div class="roadmap-part">
+                            <h4>Part A: First-Order PDEs</h4>
+                            <ul>
+                                <li>Ch 0: What Is a PDE?</li>
+                                <li>Ch 1: Transport Equation</li>
+                                <li>Ch 2: Method of Characteristics</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part B: The Heat Equation</h4>
+                            <ul>
+                                <li>Ch 3: Fourier Series</li>
+                                <li>Ch 4: The Heat Equation on a Finite Rod</li>
+                                <li>Ch 5: The Heat Equation on R</li>
+                                <li>Ch 6: Maximum Principles for Parabolic PDEs</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part C: The Wave Equation</h4>
+                            <ul>
+                                <li>Ch 7: The Wave Equation: d'Alembert's Formula</li>
+                                <li>Ch 8: The Wave Equation on a Finite String</li>
+                                <li>Ch 9: Energy Methods &amp; Uniqueness</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part D: Laplace's Equation</h4>
+                            <ul>
+                                <li>Ch 10: Laplace's &amp; Poisson's Equations</li>
+                                <li>Ch 11: Maximum Principles for Elliptic PDEs</li>
+                                <li>Ch 12: Green's Functions</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part E: Higher Dimensions &amp; Special Topics</h4>
+                            <ul>
+                                <li>Ch 13: Separation of Variables in 2D &amp; 3D</li>
+                                <li>Ch 14: Sturm-Liouville Theory</li>
+                                <li>Ch 15: Fourier Transform Methods</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part F: Modern Theory</h4>
+                            <ul>
+                                <li>Ch 16: Distributions &amp; Weak Solutions</li>
+                                <li>Ch 17: Sobolev Spaces</li>
+                                <li>Ch 18: Variational Methods</li>
+                                <li>Ch 19: Nonlinear PDEs &amp; Conservation Laws</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p class="welcome-start">Select a chapter from the sidebar to begin your journey into partial differential equations!</p>
+            </div>
+            <div id="chapter-content" style="display:none;">
+                <div id="chapter-header">
+                    <div id="chapter-number-badge"></div>
+                    <h1 id="chapter-title"></h1>
+                    <p id="chapter-subtitle"></p>
+                </div>
+                <div id="section-tabs"></div>
+                <article id="section-content"></article>
+                <div id="exercises-panel" style="display:none;">
+                    <h3>Exercises</h3>
+                    <div id="exercises-list"></div>
+                </div>
+                <div id="chapter-nav-buttons">
+                    <button id="prev-btn" disabled>&larr; Previous</button>
+                    <span id="section-indicator"></span>
+                    <button id="next-btn">Next &rarr;</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="viz-engine.js"></script>
+
+    <script>
+    window.CHAPTER_MANIFEST = [
+        {number:0,  id:'ch00', title:'What Is a PDE?',                             file:'ch00-what-is-pde'},
+        {number:1,  id:'ch01', title:'The Transport Equation',                     file:'ch01-transport'},
+        {number:2,  id:'ch02', title:'Method of Characteristics',                  file:'ch02-characteristics'},
+        {number:3,  id:'ch03', title:'Fourier Series',                             file:'ch03-fourier-series'},
+        {number:4,  id:'ch04', title:'The Heat Equation on a Finite Rod',          file:'ch04-heat-finite'},
+        {number:5,  id:'ch05', title:'The Heat Equation on R',                     file:'ch05-heat-line'},
+        {number:6,  id:'ch06', title:'Maximum Principles for Parabolic PDEs',      file:'ch06-parabolic-maximum'},
+        {number:7,  id:'ch07', title:'The Wave Equation: d\'Alembert\'s Formula',  file:'ch07-wave-dalembert'},
+        {number:8,  id:'ch08', title:'The Wave Equation on a Finite String',       file:'ch08-wave-finite'},
+        {number:9,  id:'ch09', title:'Energy Methods & Uniqueness',                file:'ch09-energy-methods'},
+        {number:10, id:'ch10', title:'Laplace\'s & Poisson\'s Equations',          file:'ch10-laplace-poisson'},
+        {number:11, id:'ch11', title:'Maximum Principles for Elliptic PDEs',       file:'ch11-elliptic-maximum'},
+        {number:12, id:'ch12', title:'Green\'s Functions',                         file:'ch12-greens-functions'},
+        {number:13, id:'ch13', title:'Separation of Variables in 2D & 3D',         file:'ch13-separation-2d3d'},
+        {number:14, id:'ch14', title:'Sturm-Liouville Theory',                    file:'ch14-sturm-liouville'},
+        {number:15, id:'ch15', title:'Fourier Transform Methods',                  file:'ch15-fourier-transform'},
+        {number:16, id:'ch16', title:'Distributions & Weak Solutions',             file:'ch16-distributions'},
+        {number:17, id:'ch17', title:'Sobolev Spaces',                             file:'ch17-sobolev'},
+        {number:18, id:'ch18', title:'Variational Methods',                        file:'ch18-variational'},
+        {number:19, id:'ch19', title:'Nonlinear PDEs & Conservation Laws',         file:'ch19-nonlinear-pde'},
+    ];
+    </script>
+
+    <script src="app.js"></script>
+</body>
+</html>
